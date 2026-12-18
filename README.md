@@ -1,26 +1,12 @@
-# Uplink's plugins
+# Uplink plugins
 
-Plugins for [Uplink](https://uplinkmessenger.com) that are files rather than part of the app: packs in the
-`.uplinkplugin` format. A pack is data, never code: one JSON file of rules that Uplink compiles into
-the same hooks its own plugins use, and the only kind of plugin the app takes in while it runs. This is where they are
-written (Matt, 2026-12-11: "make sure the plugins and bridges are all in their own respective monorepos").
+Start with [Stage cues](examples/stagecues.uplinkplugin) for a soundboard or [Listening room](examples/listeningroom.uplinkplugin) for a shared Spotify queue. See [call permissions and publication](https://github.com/UplinkMessenger/Uplink/blob/main/docs/plugin-sdk.md#publish-a-call-plugin).
 
-| Folder | What it is |
-| --- | --- |
-| `personalspaces.uplinkplugin` | Local Slack and Discord collections. Requires an app and Marketplace with `ghost-plugin/3` support. |
-| `examples/` | Two complete packs to load in Developer mode, try, and make your own from (`examples/README.md`) |
+The [examples](examples/README.md) are complete `uplink-plugin/1` files for Developer mode. Try a tool with interactive calculations, a workspace draft or a message filter with an attributed card. Uplink validates and runs the portable program locally.
 
-Where the rest is:
+- [Portable SDK and CLI](https://github.com/UplinkMessenger/uplink-plugin-kit) for authoring, validation, migration and canonical builds
+- [Flutter SDK](https://github.com/UplinkMessenger/Uplink/tree/main/packages/uplink_plugin_sdk) for trusted plugins compiled with the app
+- [Network bridges](https://github.com/UplinkMessenger/uplink-bridges) for provider integrations
+- [Build a plugin](https://uplinkmessenger.com/docs/build-a-plugin/) for loading, testing and submitting one
 
-- The format itself, in plain Dart: [uplink-plugin-kit](https://github.com/UplinkMessenger/uplink-plugin-kit).
-- The other networks (Telegram, Signal, WhatsApp and the rest), which are plugins that run on helper programs:
-  [uplink-bridges](https://github.com/UplinkMessenger/uplink-bridges).
-- The plugins built into the app (the Marketplace's own shelves) are Dart compiled into it, in
-  [Uplink](https://github.com/UplinkMessenger/Uplink)'s `lib/plugins`.
-- The guide: Build a plugin, in Uplink's docs.
-
-Uplink holds this repository as a submodule at `plugins/`.
-
-## Licence
-
-The MIT License (`LICENSE`), as Uplink is.
+The [team plugins](https://github.com/UplinkMessenger/team-plugins) repository contains the maintained sources and installable files for Vault, Drop, Share Location, Power Typing and Personal Spaces. This directory only contains SDK examples.
