@@ -1,0 +1,44 @@
+name: Plugin examples
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: UplinkMessenger/uplink-plugin-kit
+          ref: 5e9c1c127eaf8dba8a112cea8fa906b8461debbd
+          persist-credentials: false
+          path: kit
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+        with:
+          sdk: 3.11.6
+      - name: Validate every portable example with the SDK
+        working-directory: kit
+        shell: bash
+        run: |
+          set -euo pipefail
+          dart pub get
+          shopt -s nullglob globstar
+          examples=(../examples/**/*.uplinkplugin)
+          test "${#examples[@]}" -gt 0
+          for plugin in "${examples[@]}"; do
+            dart run bin/uplink_plugin.dart check "$plugin"
+          done
+          echo "Validated ${#examples[@]} plugin packages" >> "$GITHUB_STEP_SUMMARY"
