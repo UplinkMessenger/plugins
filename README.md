@@ -1,4 +1,4 @@
-[![Uplink plugin examples · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/plugins.svg)](https://uplinkmessenger.com/tests/?repo=uplink-plugins)
+[![Uplink plugin examples · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/plugins.svg)](https://uplinkmessenger.com/tests/?repo=plugins)
 
 Try a soundboard with [Stage cues](examples/stagecues.uplinkplugin) or a shared Spotify queue with [Listening room](examples/listeningroom.uplinkplugin).
 
