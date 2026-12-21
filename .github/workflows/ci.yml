@@ -22,8 +22,8 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: UplinkMessenger/uplink-plugin-kit
-          ref: 5e9c1c127eaf8dba8a112cea8fa906b8461debbd
+          repository: UplinkMessenger/plugin-kit
+          ref: b02105c316e431304438f20dddd924044a8ce806
           persist-credentials: false
           path: kit
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
